@@ -1,27 +1,44 @@
 # Labirent Çözücü
 
-Tarayıcıda çalışan bir labirent projesi. JavaScript öğrenirken adım adım yazıyorum.
+Tarayıcıda çalışan bir yol bulma projesi. JavaScript öğrenirken adım adım yazıyorum.
 
-## Şu an neler yapıyor?
+## Neler yapıyor?
 
-- Kareli bir ızgara çiziyor
-- Tıklayınca duvar koyuyor ya da siliyor
-- Bir düğmeyle rastgele duvarlar üretiyor
-- BFS ile en kısa yolu buluyor
-- DFS ile bir yol buluyor (en kısa olmayabilir)
+- Tıklayınca sırayla duvar, çamur ve boş kare koyuyor
+- Rastgele duvar ya da çamur gölü oluşturuyor
+- Beş algoritma ile yol arıyor
+- Yol uzunluğunu, maliyetini ve bakılan kare sayısını gösteriyor
+- Seçilen algoritmanın nasıl çalıştığını ekranda anlatıyor
 
-## BFS ve DFS farkı
+## Algoritmalar
 
-- **BFS** kuyruk kullanır: her yöne eşit yayılır ve en kısa yolu bulur.
-- **DFS** yığın kullanır: bir yöne sonuna kadar gider, ilk bulduğu yolla yetinir.
+| Algoritma | Sıradaki kareyi nasıl seçer? | En ucuz yolu garanti eder mi? |
+|---|---|---|
+| BFS | İlk giren ilk çıkar | Yalnız çamur yoksa |
+| DFS | Son giren ilk çıkar | Hayır |
+| Açgözlü | Hedefe en yakın görünen | Hayır |
+| A* | Harcanan maliyet + tahmin | Evet |
+| Dijkstra | Şu ana kadar en ucuz | Evet |
 
-Boş ızgarada BFS 30 adımlık, DFS 776 adımlık yol buluyor.
+## Çamur gölü sonuçları
+
+Normal karenin maliyeti 1, çamurun maliyeti 5.
+
+| Algoritma | Adım | Maliyet | Bakılan kare |
+|---|---|---|---|
+| BFS | 30 | 74 | 720 |
+| DFS | 776 | 1436 | 888 |
+| Açgözlü | 30 | 74 | 31 |
+| A* | 46 | 46 | 253 |
+| Dijkstra | 46 | 46 | 974 |
 
 ## Nasıl çalıştırılır?
 
-index.html dosyasını tarayıcıda açman yeterli.
+Dosyaları indirip index.html dosyasını tarayıcıda aç.
 
 ## Sırada ne var?
 
-- Açgözlü arama, A* ve Dijkstra
+- Yeşil ve kırmızı kareleri taşıma
+- Beş algoritmayı tek düğmeyle karşılaştıran tablo
 - Aramayı adım adım canlandırma
+- Gerçek labirent üretme
