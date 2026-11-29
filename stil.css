@@ -1,0 +1,42 @@
+#sayfa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+#sol {
+  text-align: center;
+}
+
+#tuval {
+  border: 1px solid black;
+}
+
+#dugmeler {
+  margin-top: 30px;
+}
+
+#sag {
+  width: 420px;
+  margin-top: 80px;
+}
+
+#algoritmaKutusu,
+#camurKutusu {
+  min-height: 170px;
+  margin-bottom: 30px;
+  padding: 16px;
+  border: 4px solid;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+#algoritmaKutusu {
+  border-color: red;
+}
+
+#camurKutusu {
+  border-color: blue;
+}

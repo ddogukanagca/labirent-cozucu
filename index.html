@@ -4,15 +4,30 @@
 <head>
   <meta charset="UTF-8">
   <title>Labirent Çözücü</title>
+  <link rel="stylesheet" href="stil.css">
 </head>
 
 <body>
-  <h1>Labirent Çözücü</h1>
-  <button id="rastgele">Rastgele duvar</button>
-  <button id="coz">BFS ile çöz</button>
-  <button id="dfs">DFS ile çöz</button>
-  <canvas id="tuval" width="820" height="500" style="border: 1px solid black"></canvas>
-  <p id="sonuc"></p>
+  <div id="sayfa">
+    <div id="sol">
+      <h1>Labirent Çözücü</h1>
+      <canvas id="tuval" width="820" height="500"></canvas>
+      <div id="dugmeler">
+        <button id="rastgele">Rastgele duvar</button>
+        <button id="coz">BFS ile çöz</button>
+        <button id="dfs">DFS ile çöz</button>
+        <button id="acgozlu">Açgözlü ile çöz</button>
+        <button id="astar">A* ile çöz</button>
+        <button id="dijkstra">Dijkstra ile çöz</button>
+        <button id="gol">Çamur gölü</button>
+      </div>
+      <p id="sonuc"></p>
+    </div>
+    <div id="sag">
+      <div id="algoritmaKutusu">Bir algoritma düğmesine bas; nasıl çalıştığı burada yazacak.</div>
+      <div id="camurKutusu">Çamur gölü düğmesine bas; çamurun ne işe yaradığı burada yazacak.</div>
+    </div>
+  </div>
   <script src="uygulama.js"></script>
 </body>
 
