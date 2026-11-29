@@ -59,6 +59,21 @@ function aramayiTemizle() {
   sonuc.textContent = '';
 }
 
+function komsulariBul(y, x) {
+  const adaylar = [[y, x + 1], [y, x - 1], [y + 1, x], [y - 1, x]];
+  const uygun = [];
+  for (let i = 0; i < adaylar.length; i++) {
+    const ky = adaylar[i][0];
+    const kx = adaylar[i][1];
+    if (ky >= 0 && ky < SATIR && kx >= 0 && kx < SUTUN) {
+      if (!duvar[ky][kx] && !goruldu[ky][kx]) {
+        uygun.push([ky, kx]);
+      }
+    }
+  }
+  return uygun;
+}
+
 function bfs() {
   aramayiTemizle();
   const kuyruk = [[12, 5]];
@@ -72,18 +87,43 @@ function bfs() {
       break;
     }
 
-    const komsular = [[y - 1, x], [y + 1, x], [y, x - 1], [y, x + 1]];
+    const komsular = komsulariBul(y, x);
     for (let i = 0; i < komsular.length; i++) {
       const ky = komsular[i][0];
       const kx = komsular[i][1];
+      goruldu[ky][kx] = true;
+      onceki[ky][kx] = [y, x];
+      kuyruk.push([ky, kx]);
+    }
+  }
+  yoluBul();
+  ciz();
+}
 
-      if (ky >= 0 && ky < SATIR && kx >= 0 && kx < SUTUN) {
-        if (!duvar[ky][kx] && !goruldu[ky][kx]) {
-          goruldu[ky][kx] = true;
-          onceki[ky][kx] = [y, x];
-          kuyruk.push([ky, kx]);
-        }
-      }
+function dfs() {
+  aramayiTemizle();
+  const yigin = [[12, 5]];
+
+  while (yigin.length > 0) {
+    const kare = yigin.pop();
+    const y = kare[0];
+    const x = kare[1];
+
+    if (goruldu[y][x]) {
+      continue;
+    }
+    goruldu[y][x] = true;
+
+    if (y === 12 && x === 35) {
+      break;
+    }
+
+    const komsular = komsulariBul(y, x);
+    for (let i = 0; i < komsular.length; i++) {
+      const ky = komsular[i][0];
+      const kx = komsular[i][1];
+      onceki[ky][kx] = [y, x];
+      yigin.push([ky, kx]);
     }
   }
   yoluBul();
@@ -105,7 +145,7 @@ function yoluBul() {
   if (adim === 0) {
     sonuc.textContent = 'Yol bulunamadı.';
   } else {
-    sonuc.textContent = 'En kısa yol: ' + adim + ' adım.';
+    sonuc.textContent = 'Yol: ' + adim + ' adım.';
   }
 }
 
@@ -132,5 +172,6 @@ document.getElementById('rastgele').addEventListener('click', function () {
 });
 
 document.getElementById('coz').addEventListener('click', bfs);
+document.getElementById('dfs').addEventListener('click', dfs);
 
 ciz();
