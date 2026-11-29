@@ -1,3 +1,7 @@
+# Labirent Çözücü
+
+Tarayıcıda çalışan bir labirent projesi. JavaScript öğrenirken adım adım yazıyorum.
+
 ## Şu an neler yapıyor?
 
 - Kareli bir ızgara çiziyor
