@@ -3,15 +3,22 @@ const SATIR = 25;
 const SUTUN = 41;
 const tuval = document.getElementById('tuval');
 const cizim = tuval.getContext('2d');
+const sonuc = document.getElementById('sonuc');
 
 const duvar = [];
 const goruldu = [];
+const onceki = [];
+const yol = [];
 for (let y = 0; y < SATIR; y++) {
   duvar.push([]);
   goruldu.push([]);
+  onceki.push([]);
+  yol.push([]);
   for (let x = 0; x < SUTUN; x++) {
     duvar[y].push(false);
     goruldu[y].push(false);
+    onceki[y].push(null);
+    yol[y].push(false);
   }
 }
 
@@ -23,6 +30,8 @@ function ciz() {
     for (let x = 0; x < SUTUN; x++) {
       if (duvar[y][x]) {
         cizim.fillStyle = 'black';
+      } else if (yol[y][x]) {
+        cizim.fillStyle = 'gold';
       } else if (goruldu[y][x]) {
         cizim.fillStyle = 'lightblue';
       } else {
@@ -43,8 +52,11 @@ function aramayiTemizle() {
   for (let y = 0; y < SATIR; y++) {
     for (let x = 0; x < SUTUN; x++) {
       goruldu[y][x] = false;
+      onceki[y][x] = null;
+      yol[y][x] = false;
     }
   }
+  sonuc.textContent = '';
 }
 
 function bfs() {
@@ -68,12 +80,33 @@ function bfs() {
       if (ky >= 0 && ky < SATIR && kx >= 0 && kx < SUTUN) {
         if (!duvar[ky][kx] && !goruldu[ky][kx]) {
           goruldu[ky][kx] = true;
+          onceki[ky][kx] = [y, x];
           kuyruk.push([ky, kx]);
         }
       }
     }
   }
+  yoluBul();
   ciz();
+}
+
+function yoluBul() {
+  let kare = onceki[12][35];
+  let adim = 0;
+
+  while (kare !== null) {
+    const y = kare[0];
+    const x = kare[1];
+    yol[y][x] = true;
+    adim++;
+    kare = onceki[y][x];
+  }
+
+  if (adim === 0) {
+    sonuc.textContent = 'Yol bulunamadı.';
+  } else {
+    sonuc.textContent = 'En kısa yol: ' + adim + ' adım.';
+  }
 }
 
 tuval.addEventListener('click', function (olay) {
