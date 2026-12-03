@@ -7,6 +7,10 @@ const sonuc = document.getElementById('sonuc');
 const algoritmaKutusu = document.getElementById('algoritmaKutusu');
 const camurKutusu = document.getElementById('camurKutusu');
 const camurIpucu = camurKutusu.innerHTML;
+const baslangic = [12, 5];
+const hedef = [12, 35];
+const tablo = document.getElementById('tablo');
+let sonSonuc = null;
 
 const aciklamalar = {
   bfs: '<h3>BFS (genişlik öncelikli arama)</h3>' +
@@ -86,10 +90,17 @@ function ciz() {
   }
 
   cizim.fillStyle = 'green';
-  cizim.fillRect(5 * KARE, 12 * KARE, KARE - 1, KARE - 1);
+  cizim.fillRect(baslangic[1] * KARE, baslangic[0] * KARE, KARE - 1, KARE - 1);
 
   cizim.fillStyle = 'red';
-  cizim.fillRect(35 * KARE, 12 * KARE, KARE - 1, KARE - 1);
+  cizim.fillRect(hedef[1] * KARE, hedef[0] * KARE, KARE - 1, KARE - 1);
+}
+
+function uclariTemizle() {
+  duvar[baslangic[0]][baslangic[1]] = false;
+  duvar[hedef[0]][hedef[1]] = false;
+  camur[baslangic[0]][baslangic[1]] = false;
+  camur[hedef[0]][hedef[1]] = false;
 }
 
 function aramayiTemizle() {
@@ -102,6 +113,7 @@ function aramayiTemizle() {
     }
   }
   sonuc.textContent = '';
+  tablo.innerHTML = '';
 }
 
 function maliyet(y, x) {
@@ -129,8 +141,8 @@ function komsulariBul(y, x) {
 function bfs() {
   algoritmaKutusu.innerHTML = aciklamalar.bfs;
   aramayiTemizle();
-  const kuyruk = [[12, 5]];
-  goruldu[12][5] = true;
+  const kuyruk = [baslangic];
+  goruldu[baslangic[0]][baslangic[1]] = true;
   let bakilan = 0;
 
   for (let sira = 0; sira < kuyruk.length; sira++) {
@@ -138,7 +150,7 @@ function bfs() {
     const x = kuyruk[sira][1];
     bakilan++;
 
-    if (y === 12 && x === 35) {
+    if (y === hedef[0] && x === hedef[1]) {
       break;
     }
 
@@ -158,7 +170,7 @@ function bfs() {
 function dfs() {
   algoritmaKutusu.innerHTML = aciklamalar.dfs;
   aramayiTemizle();
-  const yigin = [[12, 5]];
+  const yigin = [baslangic];
   let bakilan = 0;
 
   while (yigin.length > 0) {
@@ -172,7 +184,7 @@ function dfs() {
     goruldu[y][x] = true;
     bakilan++;
 
-    if (y === 12 && x === 35) {
+    if (y === hedef[0] && x === hedef[1]) {
       break;
     }
 
@@ -189,7 +201,7 @@ function dfs() {
 }
 
 function tahmin(y, x) {
-  return Math.abs(y - 12) + Math.abs(x - 35);
+  return Math.abs(y - hedef[0]) + Math.abs(x - hedef[1]);
 }
 
 function enIyiSira(liste, yontem) {
@@ -222,8 +234,8 @@ function enIyiSira(liste, yontem) {
 function akilliAra(yontem) {
   algoritmaKutusu.innerHTML = aciklamalar[yontem];
   aramayiTemizle();
-  const liste = [[12, 5]];
-  mesafe[12][5] = 0;
+  const liste = [baslangic];
+  mesafe[baslangic[0]][baslangic[1]] = 0;
   let bakilan = 0;
 
   while (liste.length > 0) {
@@ -238,7 +250,7 @@ function akilliAra(yontem) {
     goruldu[y][x] = true;
     bakilan++;
 
-    if (y === 12 && x === 35) {
+    if (y === hedef[0] && x === hedef[1]) {
       break;
     }
 
@@ -260,10 +272,10 @@ function akilliAra(yontem) {
 }
 
 function yoluBul(bakilan) {
-  let kare = onceki[12][35];
+  let kare = onceki[hedef[0]][hedef[1]];
   let adim = 0;
   let toplam = 0;
-  let gidilen = [12, 35];
+  let gidilen = hedef;
 
   while (kare !== null) {
     toplam = toplam + maliyet(gidilen[0], gidilen[1]);
@@ -275,6 +287,8 @@ function yoluBul(bakilan) {
     adim++;
     kare = onceki[y][x];
   }
+
+  sonSonuc = { adim: adim, toplam: toplam, bakilan: bakilan };
 
   if (adim === 0) {
     sonuc.textContent = 'Yol bulunamadı. Bakılan kare: ' + bakilan + '.';
@@ -295,10 +309,7 @@ tuval.addEventListener('click', function (olay) {
   } else {
     duvar[y][x] = true;
   }
-  duvar[12][5] = false;
-  duvar[12][35] = false;
-  camur[12][5] = false;
-  camur[12][35] = false;
+  uclariTemizle();
   aramayiTemizle();
   ciz();
 });
@@ -310,8 +321,7 @@ document.getElementById('rastgele').addEventListener('click', function () {
       camur[y][x] = false;
     }
   }
-  duvar[12][5] = false;
-  duvar[12][35] = false;
+  uclariTemizle();
   camurKutusu.innerHTML = camurIpucu;
   aramayiTemizle();
   ciz();
@@ -324,6 +334,7 @@ document.getElementById('gol').addEventListener('click', function () {
       camur[y][x] = y >= 5 && y <= 19 && x >= 15 && x <= 25;
     }
   }
+  uclariTemizle();
   camurKutusu.innerHTML = camurAciklamasi;
   aramayiTemizle();
   ciz();
@@ -341,5 +352,86 @@ document.getElementById('acgozlu').addEventListener('click', function () {
 document.getElementById('astar').addEventListener('click', function () {
   akilliAra('astar');
 });
+
+let tutulan = null;
+
+tuval.addEventListener('mousedown', function (olay) {
+  const x = Math.floor(olay.offsetX / KARE);
+  const y = Math.floor(olay.offsetY / KARE);
+  olay.preventDefault();
+  if (y === baslangic[0] && x === baslangic[1]) {
+    tutulan = baslangic;
+  } else if (y === hedef[0] && x === hedef[1]) {
+    tutulan = hedef;
+  }
+});
+
+tuval.addEventListener('mousemove', function (olay) {
+  if (tutulan === null) {
+    return;
+  }
+  const x = Math.floor(olay.offsetX / KARE);
+  const y = Math.floor(olay.offsetY / KARE);
+  if (y < 0 || y >= SATIR || x < 0 || x >= SUTUN) {
+    return;
+  }
+
+  let diger = hedef;
+  if (tutulan === hedef) {
+    diger = baslangic;
+  }
+  if (y === diger[0] && x === diger[1]) {
+    return;
+  }
+
+  tutulan[0] = y;
+  tutulan[1] = x;
+  aramayiTemizle();
+  ciz();
+});
+
+window.addEventListener('mouseup', function () {
+  if (tutulan === null) {
+    return;
+  }
+  tutulan = null;
+  uclariTemizle();
+  ciz();
+});
+
+function tabloSatiri(ad) {
+  let adim = sonSonuc.adim;
+  let toplam = sonSonuc.toplam;
+  if (adim === 0) {
+    adim = 'yol yok';
+    toplam = '-';
+  }
+  return '<tr><td>' + ad + '</td><td>' + adim + '</td><td>' + toplam + '</td><td>' + sonSonuc.bakilan + '</td></tr>';
+}
+
+function karsilastir() {
+  let satirlar = '<tr><th>Algoritma</th><th>Adım</th><th>Maliyet</th><th>Bakılan kare</th></tr>';
+
+  bfs();
+  satirlar = satirlar + tabloSatiri('BFS');
+  dfs();
+  satirlar = satirlar + tabloSatiri('DFS');
+  akilliAra('acgozlu');
+  satirlar = satirlar + tabloSatiri('Açgözlü');
+  akilliAra('astar');
+  satirlar = satirlar + tabloSatiri('A*');
+  akilliAra('dijkstra');
+  satirlar = satirlar + tabloSatiri('Dijkstra');
+
+  aramayiTemizle();
+  ciz();
+  algoritmaKutusu.innerHTML = '<h3>Karşılaştırma</h3>' +
+    '<p><b>Adım:</b> bulunan yolun uzunluğu.</p>' +
+    '<p><b>Maliyet:</b> yolun toplam maliyeti; küçük olan daha ucuz.</p>' +
+    '<p><b>Bakılan kare:</b> aramanın yaptığı iş; küçük olan daha az yorulmuş.</p>';
+  tablo.innerHTML = '<table>' + satirlar + '</table>';
+}
+
+document.getElementById('karsilastir').addEventListener('click', karsilastir);
 
 ciz();

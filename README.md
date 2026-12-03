@@ -6,8 +6,10 @@ Tarayıcıda çalışan bir yol bulma projesi. JavaScript öğrenirken adım ad�
 
 - Tıklayınca sırayla duvar, çamur ve boş kare koyuyor
 - Rastgele duvar ya da çamur gölü oluşturuyor
+- Yeşil başlangıç ve kırmızı hedef fareyle sürüklenebiliyor
 - Beş algoritma ile yol arıyor
 - Yol uzunluğunu, maliyetini ve bakılan kare sayısını gösteriyor
+- Beş algoritmayı tek düğmeyle tabloda karşılaştırıyor
 - Seçilen algoritmanın nasıl çalıştığını ekranda anlatıyor
 
 ## Algoritmalar
@@ -38,7 +40,5 @@ Dosyaları indirip index.html dosyasını tarayıcıda aç.
 
 ## Sırada ne var?
 
-- Yeşil ve kırmızı kareleri taşıma
-- Beş algoritmayı tek düğmeyle karşılaştıran tablo
 - Aramayı adım adım canlandırma
 - Gerçek labirent üretme

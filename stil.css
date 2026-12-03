@@ -25,12 +25,19 @@
 
 #algoritmaKutusu,
 #camurKutusu {
-  min-height: 170px;
-  margin-bottom: 30px;
-  padding: 16px;
+  min-height: 120px;
+  margin-bottom: 16px;
+  padding: 4px 16px;
   border: 4px solid;
   border-radius: 8px;
   line-height: 1.5;
+}
+
+#algoritmaKutusu h3,
+#algoritmaKutusu p,
+#camurKutusu h3,
+#camurKutusu p {
+  margin: 8px 0;
 }
 
 #algoritmaKutusu {
@@ -39,4 +46,21 @@
 
 #camurKutusu {
   border-color: blue;
+}
+
+#tablo table {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+#tablo th,
+#tablo td {
+  border: 1px solid gray;
+  padding: 6px 20px;
+}
+
+#tablo th {
+  background-color: lightgray;
 }
