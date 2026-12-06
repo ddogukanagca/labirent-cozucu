@@ -2,11 +2,15 @@
 
 Tarayıcıda çalışan bir yol bulma projesi. JavaScript öğrenirken adım adım yazıyorum.
 
+**[Canlı demoyu aç](https://ddogukanagca.github.io/labirent-cozucu/)**
+
+![Labirent Çözücü ekran görüntüsü](ekran.png)
+
 ## Neler yapıyor?
 
 - Tıklayınca sırayla duvar, çamur ve boş kare koyuyor
 - Rastgele duvar ya da çamur gölü oluşturuyor
-- Düğmeyle tek yollu gerçek bir labirent üretiyor
+- Düğmeyle tek yollu gerçek bir labirent üretiyor ve üretimini kare kare canlandırıyor
 - Yeşil başlangıç ve kırmızı hedef fareyle sürüklenebiliyor
 - Beş algoritma ile yol arıyor
 - Aramayı kare kare canlandırıyor, hızı çubukla ayarlanıyor
@@ -44,8 +48,4 @@ Sonuçta her iki oda arasında yalnız bir yol oluyor. Bu yüzden beş algoritma
 
 ## Nasıl çalıştırılır?
 
-Dosyaları indirip index.html dosyasını tarayıcıda aç.
-
-## Sırada ne var?
-
-- Ekran görüntüsü ve canlı demo
+[Canlı demodan](https://ddogukanagca.github.io/labirent-cozucu/) aç ya da dosyaları indirip index.html dosyasını tarayıcıda aç.

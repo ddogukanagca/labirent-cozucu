@@ -360,6 +360,7 @@ function labirentUret() {
     }
   }
 
+  const acilanlar = [[1, 1]];
   const yigin = [[1, 1]];
   duvar[1][1] = false;
   const yonler = [[0, 2], [0, -2], [2, 0], [-2, 0]];
@@ -384,20 +385,48 @@ function labirentUret() {
       const secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
       duvar[(y + secilen[0]) / 2][(x + secilen[1]) / 2] = false;
       duvar[secilen[0]][secilen[1]] = false;
+      acilanlar.push([(y + secilen[0]) / 2, (x + secilen[1]) / 2]);
+      acilanlar.push([secilen[0], secilen[1]]);
       yigin.push(secilen);
     }
   }
+  return acilanlar;
+}
+
+function labirentiCanlandir(acilanlar) {
+  for (let y = 0; y < SATIR; y++) {
+    for (let x = 0; x < SUTUN; x++) {
+      duvar[y][x] = true;
+    }
+  }
+  ciz();
+
+  let sayac = 0;
+
+  zamanlayici = setInterval(function () {
+    for (let adim = 0; adim < hiz; adim++) {
+      if (sayac < acilanlar.length) {
+        duvar[acilanlar[sayac][0]][acilanlar[sayac][1]] = false;
+        sayac++;
+      }
+    }
+    ciz();
+
+    if (sayac >= acilanlar.length) {
+      clearInterval(zamanlayici);
+    }
+  }, 20);
 }
 
 document.getElementById('labirent').addEventListener('click', function () {
-  labirentUret();
+  const acilanlar = labirentUret();
   baslangic[0] = 1;
   baslangic[1] = 1;
   hedef[0] = SATIR - 2;
   hedef[1] = SUTUN - 2;
   camurKutusu.innerHTML = camurIpucu;
   aramayiTemizle();
-  ciz();
+  labirentiCanlandir(acilanlar);
 });
 
 document.getElementById('dijkstra').addEventListener('click', function () {
