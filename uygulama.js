@@ -11,6 +11,10 @@ const baslangic = [12, 5];
 const hedef = [12, 35];
 const tablo = document.getElementById('tablo');
 let sonSonuc = null;
+let zamanlayici = null;
+let gezilen = [];
+let yolListesi = [];
+let hiz = 8;
 
 const aciklamalar = {
   bfs: '<h3>BFS (genişlik öncelikli arama)</h3>' +
@@ -114,6 +118,9 @@ function aramayiTemizle() {
   }
   sonuc.textContent = '';
   tablo.innerHTML = '';
+  clearInterval(zamanlayici);
+  gezilen = [];
+  yolListesi = [];
 }
 
 function maliyet(y, x) {
@@ -143,6 +150,7 @@ function bfs() {
   aramayiTemizle();
   const kuyruk = [baslangic];
   goruldu[baslangic[0]][baslangic[1]] = true;
+  gezilen.push([baslangic[0], baslangic[1]]);
   let bakilan = 0;
 
   for (let sira = 0; sira < kuyruk.length; sira++) {
@@ -159,12 +167,13 @@ function bfs() {
       const ky = komsular[i][0];
       const kx = komsular[i][1];
       goruldu[ky][kx] = true;
+      gezilen.push([ky, kx]);
       onceki[ky][kx] = [y, x];
       kuyruk.push([ky, kx]);
     }
   }
   yoluBul(bakilan);
-  ciz();
+  canlandir();
 }
 
 function dfs() {
@@ -182,6 +191,7 @@ function dfs() {
       continue;
     }
     goruldu[y][x] = true;
+    gezilen.push([y, x]);
     bakilan++;
 
     if (y === hedef[0] && x === hedef[1]) {
@@ -197,7 +207,7 @@ function dfs() {
     }
   }
   yoluBul(bakilan);
-  ciz();
+  canlandir();
 }
 
 function tahmin(y, x) {
@@ -248,6 +258,7 @@ function akilliAra(yontem) {
       continue;
     }
     goruldu[y][x] = true;
+    gezilen.push([y, x]);
     bakilan++;
 
     if (y === hedef[0] && x === hedef[1]) {
@@ -268,7 +279,7 @@ function akilliAra(yontem) {
     }
   }
   yoluBul(bakilan);
-  ciz();
+  canlandir();
 }
 
 function yoluBul(bakilan) {
@@ -284,6 +295,7 @@ function yoluBul(bakilan) {
     const y = kare[0];
     const x = kare[1];
     yol[y][x] = true;
+    yolListesi.push([y, x]);
     adim++;
     kare = onceki[y][x];
   }
@@ -433,5 +445,53 @@ function karsilastir() {
 }
 
 document.getElementById('karsilastir').addEventListener('click', karsilastir);
+
+function canlandir() {
+  clearInterval(zamanlayici);
+  const yazi = sonuc.textContent;
+  const gorulenler = gezilen;
+  const yolu = yolListesi;
+
+  for (let i = 0; i < gorulenler.length; i++) {
+    goruldu[gorulenler[i][0]][gorulenler[i][1]] = false;
+  }
+  for (let i = 0; i < yolu.length; i++) {
+    yol[yolu[i][0]][yolu[i][1]] = false;
+  }
+  sonuc.textContent = '';
+  ciz();
+
+  let gorulenSayac = 0;
+  let yolSayac = yolu.length - 1;
+
+  zamanlayici = setInterval(function () {
+    for (let adim = 0; adim < hiz; adim++) {
+      if (gorulenSayac < gorulenler.length) {
+        goruldu[gorulenler[gorulenSayac][0]][gorulenler[gorulenSayac][1]] = true;
+        gorulenSayac++;
+      } else if (yolSayac >= 0) {
+        yol[yolu[yolSayac][0]][yolu[yolSayac][1]] = true;
+        yolSayac--;
+      }
+    }
+    ciz();
+
+    if (gorulenSayac >= gorulenler.length && yolSayac < 0) {
+      clearInterval(zamanlayici);
+      sonuc.textContent = yazi;
+    }
+  }, 20);
+}
+
+const hizCubugu = document.getElementById('hizCubugu');
+const hizYazisi = document.getElementById('hizYazisi');
+
+function hiziAyarla() {
+  hiz = Number(hizCubugu.value);
+  hizYazisi.textContent = hiz;
+}
+
+hizCubugu.addEventListener('input', hiziAyarla);
+hiziAyarla();
 
 ciz();
