@@ -18,13 +18,30 @@
   margin-top: 30px;
 }
 
-#hizAyari {
+#altSatir {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
   margin-top: 16px;
+}
+
+#sonuc {
+  margin: 0;
+  min-width: 380px;
+  text-align: left;
+  white-space: nowrap;
 }
 
 #hizCubugu {
   width: 220px;
   vertical-align: middle;
+}
+
+#hizYazisi {
+  display: inline-block;
+  min-width: 24px;
+  text-align: left;
 }
 
 #sag {

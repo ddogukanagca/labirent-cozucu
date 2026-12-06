@@ -14,6 +14,7 @@
       <canvas id="tuval" width="820" height="500"></canvas>
       <div id="dugmeler">
         <button id="rastgele">Rastgele duvar</button>
+        <button id="labirent">Labirent üret</button>
         <button id="coz">BFS ile çöz</button>
         <button id="dfs">DFS ile çöz</button>
         <button id="acgozlu">Açgözlü ile çöz</button>
@@ -22,12 +23,14 @@
         <button id="gol">Çamur gölü</button>
         <button id="karsilastir">Hepsini karşılaştır</button>
       </div>
-      <div id="hizAyari">
-        <label for="hizCubugu">Hız:</label>
-        <input type="range" id="hizCubugu" min="1" max="40" value="8">
-        <span id="hizYazisi">8</span>
+      <div id="altSatir">
+        <div id="hizAyari">
+          <label for="hizCubugu">Hız:</label>
+          <input type="range" id="hizCubugu" min="1" max="40" value="8">
+          <span id="hizYazisi">8</span>
+        </div>
+        <p id="sonuc"></p>
       </div>
-      <p id="sonuc"></p>
     </div>
     <div id="sag">
       <div id="algoritmaKutusu">Bir algoritma düğmesine bas; nasıl çalıştığı burada yazacak.</div>

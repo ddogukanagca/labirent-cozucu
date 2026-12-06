@@ -352,6 +352,54 @@ document.getElementById('gol').addEventListener('click', function () {
   ciz();
 });
 
+function labirentUret() {
+  for (let y = 0; y < SATIR; y++) {
+    for (let x = 0; x < SUTUN; x++) {
+      duvar[y][x] = true;
+      camur[y][x] = false;
+    }
+  }
+
+  const yigin = [[1, 1]];
+  duvar[1][1] = false;
+  const yonler = [[0, 2], [0, -2], [2, 0], [-2, 0]];
+
+  while (yigin.length > 0) {
+    const kare = yigin[yigin.length - 1];
+    const y = kare[0];
+    const x = kare[1];
+
+    const adaylar = [];
+    for (let i = 0; i < yonler.length; i++) {
+      const ky = y + yonler[i][0];
+      const kx = x + yonler[i][1];
+      if (ky >= 1 && ky < SATIR - 1 && kx >= 1 && kx < SUTUN - 1 && duvar[ky][kx]) {
+        adaylar.push([ky, kx]);
+      }
+    }
+
+    if (adaylar.length === 0) {
+      yigin.pop();
+    } else {
+      const secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
+      duvar[(y + secilen[0]) / 2][(x + secilen[1]) / 2] = false;
+      duvar[secilen[0]][secilen[1]] = false;
+      yigin.push(secilen);
+    }
+  }
+}
+
+document.getElementById('labirent').addEventListener('click', function () {
+  labirentUret();
+  baslangic[0] = 1;
+  baslangic[1] = 1;
+  hedef[0] = SATIR - 2;
+  hedef[1] = SUTUN - 2;
+  camurKutusu.innerHTML = camurIpucu;
+  aramayiTemizle();
+  ciz();
+});
+
 document.getElementById('dijkstra').addEventListener('click', function () {
   akilliAra('dijkstra');
 });
