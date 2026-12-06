@@ -6,6 +6,7 @@ Tarayıcıda çalışan bir yol bulma projesi. JavaScript öğrenirken adım ad�
 
 - Tıklayınca sırayla duvar, çamur ve boş kare koyuyor
 - Rastgele duvar ya da çamur gölü oluşturuyor
+- Düğmeyle tek yollu gerçek bir labirent üretiyor
 - Yeşil başlangıç ve kırmızı hedef fareyle sürüklenebiliyor
 - Beş algoritma ile yol arıyor
 - Aramayı kare kare canlandırıyor, hızı çubukla ayarlanıyor
@@ -35,11 +36,16 @@ Normal karenin maliyeti 1, çamurun maliyeti 5.
 | A* | 46 | 46 | 253 |
 | Dijkstra | 46 | 46 | 974 |
 
+## Labirent nasıl üretiliyor?
+
+Her yer duvarla başlıyor. Sol üstteki odadan başlayıp rastgele bir komşu odaya geçiyor ve aradaki duvarı yıkıyor. Gidecek yer kalmayınca geri dönüyor. Bu yönteme yığınla derinlik öncelikli arama deniyor.
+
+Sonuçta her iki oda arasında yalnız bir yol oluyor. Bu yüzden beş algoritma da aynı uzunlukta yol buluyor; aralarındaki fark bakılan kare sayısında görülüyor.
+
 ## Nasıl çalıştırılır?
 
 Dosyaları indirip index.html dosyasını tarayıcıda aç.
 
 ## Sırada ne var?
 
-- Gerçek labirent üretme
 - Ekran görüntüsü ve canlı demo
