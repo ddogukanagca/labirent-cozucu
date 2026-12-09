@@ -4,19 +4,25 @@ Tarayıcıda çalışan bir yol bulma projesi. JavaScript öğrenirken adım ad�
 
 **[Canlı demoyu aç](https://ddogukanagca.github.io/labirent-cozucu/)**
 
-![Labirent Çözücü ekran görüntüsü](ekran.png)
+![Labirent Çözücü, karanlık mod](ekran.png)
 
 ## Neler yapıyor?
 
 - Tıklayınca sırayla duvar, çamur ve boş kare koyuyor
 - Rastgele duvar ya da çamur gölü oluşturuyor
 - Düğmeyle tek yollu gerçek bir labirent üretiyor ve üretimini kare kare canlandırıyor
-- Yeşil başlangıç ve kırmızı hedef fareyle sürüklenebiliyor
+- Başlangıç (Morpik) ve hedef kare fareyle sürüklenebiliyor
 - Beş algoritma ile yol arıyor
 - Aramayı kare kare canlandırıyor, hızı çubukla ayarlanıyor
+- Morpik, bulunan yolda başlangıçtan hedefe yürüyor
 - Yol uzunluğunu, maliyetini ve bakılan kare sayısını gösteriyor
 - Beş algoritmayı tek düğmeyle tabloda karşılaştırıyor
 - Seçilen algoritmanın nasıl çalıştığını ekranda anlatıyor
+- Karanlık ve aydınlık mod var; seçimi hatırlıyor
+
+## Aydınlık mod
+
+![Labirent Çözücü, aydınlık mod](ekran-aydinlik.png)
 
 ## Algoritmalar
 
