@@ -1,0 +1,82 @@
+/* Mürekkep teması, iki mod. stil.css'teki düzen aynen kalır, yalnız renkler ve yazı tipi değişir.
+   Karanlık mod = kayıt1, aydınlık mod = kayıt2. Mod <body data-mod="koyu|acik"> ile seçilir. */
+body[data-mod="koyu"] {
+  --sayfa: #1C1E26;
+  --yazi: #E6E7EE;
+  --yazi-soluk: #C9CBD8;
+  --kutu: transparent;
+  --cizgi: #3A3E4D;
+  --dugme: #252833;
+  --dugme-ustu: #2E3242;
+  --baslik-zemin: #2E3242;
+  --hucre: transparent;
+  --vurgu: #9D93D9;
+  --kutu-1: #9D93D9;
+  --kutu-2: #8EC5B2;
+}
+
+body[data-mod="acik"] {
+  --sayfa: #F6F5F9;
+  --yazi: #2F3140;
+  --yazi-soluk: #4A4C5C;
+  --kutu: #FFFFFF;
+  --cizgi: #C9C8D4;
+  --dugme: #FFFFFF;
+  --dugme-ustu: #EEECF5;
+  --baslik-zemin: #ECEAF3;
+  --hucre: #FFFFFF;
+  --vurgu: #8A7FCC;
+  --kutu-1: #B3ABE3;
+  --kutu-2: #A3D2C0;
+}
+
+body {
+  background: var(--sayfa);
+  color: var(--yazi);
+  font-family: "Lexend", system-ui, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+#tuval { border-color: var(--cizgi); }
+
+button {
+  font-family: inherit;
+  color: var(--yazi);
+  background: var(--dugme);
+  border: 1px solid var(--cizgi);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--dugme-ustu); }
+
+#modDugmesi {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+#hizCubugu { accent-color: var(--vurgu); }
+
+#algoritmaKutusu,
+#camurKutusu { color: var(--yazi-soluk); background: var(--kutu); }
+
+#algoritmaKutusu h3, #camurKutusu h3, #algoritmaKutusu b, #camurKutusu b { color: var(--yazi); }
+
+#algoritmaKutusu { border-color: var(--kutu-1); } /* kırmızı yerine lavanta */
+#camurKutusu { border-color: var(--kutu-2); }     /* mavi yerine nane */
+
+#tablo th, #tablo td { border-color: var(--cizgi); }
+#tablo th { background-color: var(--baslik-zemin); color: var(--yazi); }
+#tablo td { background-color: var(--hucre); }
